@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050814;
+      --text: #f5f5f5;
+      --subtle-text: rgba(245, 245, 245, 0.7);
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --accent: #7fc7ff;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    
+    
+
+    body[data-theme="light"] {
+      --bg: #f9fafb;
+      --text: #111827;
+      --subtle-text: #4b5563;
+      --card-bg: #ffffff;
+      --card-border: #e5e7eb;
+      --accent: #2563eb;
+      --shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+      align-items: flex-start;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .wrapper {
+      max-width: 780px;
+      width: 100%;
+      padding: 2rem 1.5rem 3rem;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: var(--subtle-text);
+    }
+
+    .subtitle a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    
+    .log-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .log-container::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .log-container::-webkit-scrollbar-thumb {
+      background-color: var(--card-border);
+      border-radius: 10px;
+    }
+
+    .log-container {
+      max-height: 150px;
+      overflow-y: auto;
+      padding-right: 6px;
+      margin-bottom: 1.5rem;
+      border-radius: 0.75rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle span {
+      font-size: 0.9rem;
+    }
+
+    .section-title {
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    p {
+      opacity: 0.9;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Projects */
+    .projects {
+      margin-top: 0.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .project-card {
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .project-title {
+      font-weight: 600;
+      margin: 0 0 0.2rem;
+      font-size: 1.05rem;
+    }
+
+    .project-meta {
+      font-size: 0.75rem;
+      color: var(--subtle-text);
+      margin-bottom: 0.4rem;
+    }
+
+    a.project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    
+    .top-links {
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.top-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.top-links a:hover {
+  text-decoration: underline;
+}
+
+    a.project-link:hover {
+      text-decoration: underline;
+    }
+
+/* Dev log - compact version */
+.log {
+  margin-top: 0.25rem;
+  display: grid;
+  gap: 0.45rem; /* smaller space between entries */
+}
+
+.log-entry {
+  padding: 0.55rem 0.75rem; /* tighter padding */
+  border-radius: 0.6rem;
+  background: var(--card-bg);
+  border: 1px dashed var(--card-border);
+}
+
+.log-date {
+  font-size: 0.5rem;  
+  font-weight: 600;
+  color: var(--subtle-text);
+  margin-bottom: 0.15rem;
+}
+
+.log-entry p {
+  font-size: 0.5rem;     /* smaller text */
+  line-height: 1.35;      /* tighter lines */
+  margin: 0;
+  opacity: 0.85;
+}
+
+    .footer {
+      margin-top: 2.25rem;
+      font-size: 0.75rem;
+      color: var(--subtle-text);
+    }
+
+    @media (max-width: 600px) {
+      .wrapper {
+        padding: 1.5rem 1.1rem 2.5rem;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="wrapper">
+
+    <div class="header-row">
+      <h1>A Hub for My Projects</h1>
+    
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <span>🌙 Dark</span>
+      </button>
+    </div>
+
+<div class="top-links">
+  <a href="https://x.com/Trigaar" target="_blank" rel="noopener">X / Twitter</a> ·
+  <a href="CV.html">CV</a>
+</div>
+
+<p class="subtitle">feedback: trigaar@trigaar.online</p>
+
+
+    <!-- Dev log / updates -->
+    <div class="section-title">Dev Log & Updates</div>
+<div class="log-container">
+  <div class="log">
+      <!-- EXAMPLE ENTRIES — edit or replace these as you like -->
+          <div class="log-entry">
+        <div class="log-date">30 November 2025</div>
+        <p>DomGen appliance tool version 2 is developed and available on this page. Currently working to have it functional for 1st December, in preperation for Gadget care being added. Also will be adding a CV section to this projects website, with a link to my linkedin: https://www.linkedin.com/in/james-d-5929b4147/</p>
+      </div>
+     
+      
+      <div class="log-entry">
+        <div class="log-date">25 November 2025</div>
+        <p>Working on a new DomGen appliance tool update for work before 5th December. Also experimenting with more rain / ambient style uploads for the Bassboin YouTube channel.</p>
+      </div>
+
+      <div class="log-entry">
+        <div class="log-date">24 November 2025</div>
+        <p>Polished the F1 Manager Pro landing page and started collecting feedback on game balance and race strategy difficulty.</p>
+      </div>
+      </div>
+
+      <!-- Add new entries here:
+      <div class="log-entry">
+        <div class="log-date">DD Month YYYY</div>
+        <p>Write whatever you want for that day’s update.</p>
+      </div>
+      -->
+    </div>
+
+    <!-- Projects -->
+    <div class="section-title">Projects</div>
+    <div class="projects">
+
+      <div class="project-card">
+        <h2 class="project-title">F1 Manager Pro</h2>
+        <div class="project-meta">F1 strategy simulation game</div>
+        <p>Build your team, manage races, and optimise strategy like a real team principal.</p>
+        <a class="project-link" href="https://trigaar-f1managerpro.vercel.app/" target="_blank" rel="noopener">
+          Open F1 Manager Pro →
+        </a>
+      </div>
+      
+            <div class="project-card">
+        <h2 class="project-title">DomGen Appliance Tool Version 2</h2>
+        <div class="project-meta">Work, personal, utility</div>
+        <p>A lightweight application accessable through the browser for use when working for Domestic and General in the Registrations department. The application is used to track appliances and give information about them. </p>
+        <a class="project-link" href="https://domgenapp-eoeh.vercel.app/" target="_blank" rel="noopener">
+          Open DomGen Appv2 -> 
+        </a>
+      </div>
+
+
+      <div class="project-card">
+        <h2 class="project-title">Bassboin Beats — YouTube</h2>
+        <div class="project-meta">Music &amp; video uploading · Ambient / lofi / rain</div>
+        <p>YouTube channel project uploading long lofi-style and background noise ambient music, including ADHD relief and study-focused tracks.</p>
+        <a class="project-link" href="https://www.youtube.com/@Bassboin/videos" target="_blank" rel="noopener">
+          YouTube Channel Here →
+        </a>
+      </div>
+
+      <!-- Add more project cards here as you create new things -->
+
+    </div>
+    
+    <!-- Legacy Projects -->
+    <div class="section-title">Legacy Projects</div>
+    <div class="projects">
+
+      <div class="project-card">
+         <h2 class="project-title">DomGen Appliance Tool</h2>
+        <div class="project-meta">Work &amp; personal utility · NeutralinoJS app</div>
+        <p>**New version of this application has been developed** A lightweight application used day to day at work. Includes accidental damage examples, repair costs, manufacturer information, and a way to track calls on the fly.</p>
+        <a class="project-link" href="https://limewire.com/d/gMfv8#wvxcZwjazV" target="_blank" rel="noopener">
+          Download Files →
+        </a>
+      </div>
+
+    <div class="footer">
+      Last updated: November 2025
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const toggle = document.getElementById('themeToggle');
+      const storedTheme = localStorage.getItem('theme');
+
+      if (storedTheme === 'light' || storedTheme === 'dark') {
+        body.setAttribute('data-theme', storedTheme);
+      }
+
+      function updateToggleLabel() {
+        const current = body.getAttribute('data-theme') || 'dark';
+        if (current === 'dark') {
+          toggle.innerHTML = '<span>🌙 Dark</span>';
+        } else {
+          toggle.innerHTML = '<span>☀️ Light</span>';
+        }
+      }
+
+      updateToggleLabel();
+
+      toggle.addEventListener('click', () => {
+        const current = body.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateToggleLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
